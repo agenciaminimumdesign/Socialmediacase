@@ -1,0 +1,206 @@
+@font-face {
+  font-family: Alta;
+  src: url('./assets/alta-regular.woff') format('woff');
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0026;
+}
+.feeds {
+  --label-space: 0px;
+  --header-height: 13%;
+  --frame-gap: clamp(12px, 2.2vw, 40px);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: var(--header-height) 1fr;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 300px;
+  overflow: hidden;
+}
+.feeds h2 {
+  position: relative;
+  align-self: end;
+  text-align: center;
+  z-index: 3;
+  font-family: var(--display);
+  font-size: min(5.4vw, 8vh);
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: .95;
+  letter-spacing: -.002em;
+  color: var(--ink);
+  padding: 0 3vw clamp(10px, 2vh, 22px);
+}
+.feeds h2 span { white-space: nowrap }
+.feeds h2 em, .feed .script {
+  font-style: normal;
+  color: var(--orange);
+}
+.feeds h2 em {
+  display: inline-block;
+}
+/* Moldura escura: o feed mantém o fundo original em qualquer tema */
+.feed-stage {
+  position: relative;
+  margin: 0;
+  background: var(--frame);
+  -webkit-mask-image: linear-gradient(transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(transparent, #000 7%, #000 93%, transparent);
+  overflow: hidden;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.feed {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  margin: 0;
+  pointer-events: none;
+}
+.feed.is-current, .feed.is-leaving { visibility: visible }
+.feed-image {
+  position: absolute;
+  inset: 0 0 var(--label-space);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  mask-image: linear-gradient(transparent, #000 2%, #000 96%, transparent 100%);
+}
+.feed-image img {
+  display: block;
+  flex: none;
+  width: auto;
+  height: min(100%, 74vw);
+  max-width: none;
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+.feed-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--frame), rgba(14,11,10,.95) 19%, transparent 27%);
+}
+.is-current .feed-image { z-index: 1 }
+.feed-stage.switching .is-current .feed-image {
+  animation: dissolve .6s ease-in-out both;
+}
+@keyframes dissolve { from { opacity: 0 } to { opacity: 1 } }
+.feed figcaption {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 9%;
+  transform: translateY(-50%);
+  color: #ecdfca;
+  font-family: var(--display);
+  font-size: 6.9vw;
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: .98;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.feed:first-of-type figcaption { font-size: 8.6vw }
+.feed:nth-of-type(3) figcaption { font-size: 7.1vw }
+.feed:last-of-type figcaption { font-size: 5.5vw }
+.feed figcaption > span { display: block }
+.feed figcaption > span + span { color: var(--orange) }
+.feed .letter {
+  display: inline-block;
+  transform-origin: 0 80%;
+  white-space: pre;
+}
+.feed .amp { font-family: Alta, Georgia, serif; font-synthesis: none; text-transform: none; font-size: .82em }
+.feed .script { color: var(--orange) }
+.feed-stage.waiting .letter { opacity: 0 }
+.feed-stage.started .is-current .letter {
+  animation: letter-in .69s calc(var(--entry) + var(--reveal-delay, 0ms)) both;
+}
+.feed-stage.rotating { --reveal-delay: 530ms }
+.is-leaving.interrupted figcaption { visibility: hidden }
+.is-leaving .letter {
+  animation: letter-out .36s var(--exit) both;
+}
+@keyframes letter-in {
+  0% { opacity: 0; transform: translateY(.62em) rotate(-2deg); animation-timing-function: cubic-bezier(.18,.63,.31,1) }
+  66% { opacity: 1; transform: translateY(.01em); animation-timing-function: ease-out }
+  100% { opacity: 1; transform: none }
+}
+@keyframes letter-out {
+  from { opacity: 1; transform: none; animation-timing-function: ease-in }
+  to { opacity: 0; transform: translateY(-.32em) }
+}
+.feed-nav {
+  position: absolute;
+  z-index: 4;
+  top: calc((100% - var(--label-space)) / 2);
+  width: clamp(44px, 4.4vw, 76px);
+  height: clamp(44px, 4.4vw, 76px);
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  color: #fffdfa;
+  border: 1px solid rgba(236,223,202,.45);
+  border-radius: 50%;
+  background: rgba(14,11,10,.35);
+  backdrop-filter: blur(6px);
+  transition: color .2s, border-color .2s, background-color .2s;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.feed-nav svg { width: clamp(9px, .8vw, 15px); pointer-events: none }
+.feed-prev { left: clamp(10px, 1.6vw, 30px) }
+.feed-next { right: clamp(10px, 1.6vw, 30px) }
+.feed-prev svg { margin-right: 2px }
+.feed-next svg { margin-left: 2px }
+.feed-nav:focus-visible { outline-offset: -3px }
+@media (hover: hover) {
+  .feed-nav:hover { color: #fff; border-color: var(--orange); background: var(--orange) }
+}
+.feed-toggle {
+  position: absolute;
+  z-index: 4;
+  top: .7rem;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  background: #ecdfca;
+  color: #171412;
+  font-weight: 600;
+  padding: .6rem 1.2rem;
+  border-radius: 999px;
+}
+.feed-toggle:not(:focus-visible) { clip-path: inset(50%); pointer-events: none }
+@media (max-aspect-ratio: 21/20) {
+  .feeds {
+    --header-height: 22%;
+    --label-space: 13dvh;
+    min-height: 480px;
+  }
+  .feeds h2 { font-size: min(11vw, 6.6dvh); line-height: .98 }
+  .feed-stage { -webkit-mask-image: none; mask-image: none }
+  .feeds h2 span { display: block; padding-top: .06em }
+  .feed-image img { height: min(100%, 144vw) }
+  .feed-image::after { display: none }
+  .feed:nth-of-type(n) figcaption {
+    inset: auto 0 0;
+    height: var(--label-space);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .23em;
+    font-size: min(10.4vw, 6dvh);
+    padding-bottom: max(.4em, env(safe-area-inset-bottom));
+    transform: none;
+  }
+  .feed:first-of-type figcaption { font-size: min(13vw, 6.8dvh) }
+  .feed-nav { width: 40px; height: 40px }
+  .feed-nav svg { width: 9px; filter: drop-shadow(0 1px 4px #000) }
+}
+@media (prefers-reduced-motion: reduce) {
+  .feed-stage .letter, .feed-stage .feed-image { animation: none !important }
+  .feed-stage.waiting .letter { opacity: 1 }
+}

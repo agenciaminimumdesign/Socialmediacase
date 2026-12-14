@@ -1,0 +1,8 @@
+Portfólio de Social Media · versão 5 (redesign)
+
+1. A pasta assets/ da versão 4 já está incluída.
+2. Abra index.html no navegador.
+
+Arquivos alterados: index.html, estilo.css, feeds.css
+Arquivos novos: tema.js (modo claro/escuro), fontes/bebas-neue.woff2 + licença OFL
+Sem alteração: portfolio.js, feeds.js
